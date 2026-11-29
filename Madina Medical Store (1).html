@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madina Medical Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F8F8;--surface:#fff;--ink:#12262B;--muted:#556A70;--line:#D5E2E3;--brand:#0E6F68;--brand-ink:#fff;--accent:#E4572E;--soft:#DFF0EE;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1A1D;--surface:#15272B;--ink:#E8F1F1;--muted:#9DB3B7;--line:#26403F;--brand:#3CBDB1;--brand-ink:#06211F;--accent:#FF8A63;--soft:#17383A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1A1D;--surface:#15272B;--ink:#E8F1F1;--muted:#9DB3B7;--line:#26403F;--brand:#3CBDB1;--brand-ink:#06211F;--accent:#FF8A63;--soft:#17383A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.note{background:var(--accent);color:#1b0b05;text-align:center;font-weight:600;font-size:14px;padding:8px 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font:800 20px 'Bricolage Grotesque',sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--brand);position:relative;display:inline-block}
+.logo i::before,.logo i::after{content:"";position:absolute;background:var(--brand-ink);left:50%;top:50%;transform:translate(-50%,-50%)}
+.logo i::before{width:12px;height:4px}.logo i::after{width:4px;height:12px}
+nav{margin-left:auto;display:flex;gap:18px;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.btn{font:600 15px Figtree,sans-serif;border:0;border-radius:10px;padding:11px 18px;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+#cartBtn{padding:9px 14px}
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,58px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:18px;max-width:46ch;margin:16px 0 24px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.label{background:var(--surface);border:2px dashed var(--line);border-radius:14px;padding:22px}
+.label h3{font-size:18px;margin-bottom:12px}
+.label ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.label li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.label li span:last-child{color:var(--muted)}
+section{padding:40px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head h2{font-size:clamp(26px,4vw,36px)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.tools input{width:240px}.tools select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card .cat{font-size:13px;color:var(--brand);font-weight:600}
+.card h3{font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.card .buy{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font:700 18px 'Bricolage Grotesque',sans-serif}
+.empty{color:var(--muted)}.list{display:grid;gap:8px}.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.item b{font-weight:600}@media(max-width:760px){.tools input{width:100%}.item .btn{padding:9px 12px}}
+.rx{background:var(--soft);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr 1.1fr;gap:32px}
+.rx h2{font-size:30px;margin-bottom:10px}
+.rx p{color:var(--muted);margin:0}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.ok{background:var(--surface);border-radius:10px;padding:14px;font-weight:600;color:var(--brand)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.info div{border-top:3px solid var(--brand);padding-top:12px}
+.info h3{font-size:18px;margin-bottom:6px}.info p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:14px}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:10;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+#drawer.open{transform:none}
+#drawer h2{font-size:24px;margin-bottom:12px}
+#items{flex:1;overflow:auto;display:grid;gap:10px;align-content:start}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:14px 0}
+@media(max-width:760px){.hero .wrap,.rx{grid-template-columns:1fr}nav{display:none}header .wrap{justify-content:space-between}#cartBtn{margin-left:auto}.rx{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="note" role="note">Note: Rates may change according to the new rate list.</div>
+<header><div class="wrap">
+  <a class="logo" href="#top"><i></i>Madina Medical Store</a>
+  <nav><a href="#shop">Shop</a><a href="#prescription">Prescriptions</a><a href="#visit">Visit us</a></nav>
+  <button class="btn" id="cartBtn" aria-label="Open cart">Cart (<span id="count">0</span>)</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Your medicines, ready when you are.</h1>
+    <p>Prescription refills, everyday health products and advice from a licensed pharmacist. Pick up in store or get it delivered.</p>
+    <div class="row"><a class="btn" href="#prescription" style="text-decoration:none">Send a prescription</a><a class="btn alt" href="#shop" style="text-decoration:none">Browse medicines</a></div>
+  </div>
+  <div class="label">
+    <h3>Today at the counter</h3>
+    <ul>
+      <li><span>Prescription refills</span><span>Ready in 30 min</span></li>
+      <li><span>Blood pressure check</span><span>Walk in</span></li>
+      <li><span>Home delivery</span><span>Same day before 4 pm</span></li>
+      <li><span>Pharmacist advice</span><span>Free</span></li>
+    </ul>
+  </div>
+</div></div>
+
+<section id="shop"><div class="wrap">
+  <div class="head">
+    <h2>Our medicines</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search medicine name" aria-label="Search medicine name">
+      
+    </div>
+  </div>
+  <div class="list" id="grid"></div><div style="text-align:center;margin-top:16px"><button class="btn alt" id="more" hidden>Show more</button></div>
+</div></section>
+
+<section id="prescription"><div class="wrap"><div class="rx">
+  <div>
+    <h2>Refill a prescription</h2>
+    <p>Send us your details and a photo of the prescription. A pharmacist will check it and call you to confirm before anything is dispensed.</p>
+  </div>
+  <form id="rxForm">
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
+    <label>Prescription photo<input name="file" type="file" accept="image/*,.pdf"></label>
+    <label>Notes (optional)<textarea name="notes" rows="2"></textarea></label>
+    <label>How do you want to receive it?<select name="how"><option>Pick up in store</option><option>Home delivery</option></select></label>
+    <button class="btn" type="submit">Send prescription</button>
+    <div class="ok" id="rxOk" hidden></div>
+  </form>
+</div></div></section>
+
+<section id="visit"><div class="wrap">
+  <div class="head"><h2>Visit us</h2></div>
+  <div class="info">
+    <div><h3>Opening hours</h3><p>Mon to Sun: 10 am to 3 am</p></div>
+    <div><h3>Address</h3><p>PL-5/19, Sec 7E, Orangi Town<br>Karachi 7E, Karachi, 75800, Pakistan</p></div>
+    <div><h3>Contact</h3><p>Phone: <a href="tel:03498005978">03498005978</a><br><a href="mailto:Asharafzal54@gmail.com">Asharafzal54@gmail.com</a></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Madina Medical Store. Product information is general and does not replace advice from a doctor or pharmacist.</div></footer>
+
+<aside id="drawer" aria-label="Cart">
+  <h2>Your cart</h2>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total"></span></div>
+  <form onsubmit="return false" style="gap:8px;margin-bottom:10px">
+    <input id="cName" placeholder="Your name" autocomplete="name" aria-label="Your name">
+    <input id="cPhone" type="tel" placeholder="Your phone number" autocomplete="tel" aria-label="Your phone number">
+    <input id="cAddr" placeholder="Delivery address (house, street, area)" autocomplete="street-address" aria-label="Delivery address">
+    <p style="margin:0;color:var(--muted);font-size:14px">Tip: after sending, you can also share your live location in the WhatsApp chat (attach, then Location) so we find you faster.</p>
+    <p style="margin:0;font-weight:600">Payment: Cash on delivery only</p>
+  </form>
+  <div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener" style="flex:1;justify-content:center">Send order on WhatsApp</a><a class="btn alt" id="em" href="#" target="_blank" rel="noopener">Email</a></div>
+  <button class="btn alt" id="close" style="margin-top:8px">Close</button>
+  <p id="msg" style="color:var(--brand);font-weight:600;margin:10px 0 0" hidden></p>
+</aside>
+
+<script>
+var CUR="Rs. ";
+var DATA=[["ABOCAL TAB",348.5,0],["ABOCRAN SACHET",422.33,1],["ACEFYL 125 SYP",212.5,0],["ACEFYL COUGH SYP",186.15,0],["ACENAC 100MG TAB",467.51,0],["ACORT CREAM",170.01,0],["ACTIDIL SYP",100.14,0],["ACUKAT EYE DROP",408.0,0],["ADAPCO CREAM",253.39,0],["ADAPCO FORTE GEL NEWW",442.0,0],["ADVANT 8MG. TAB.",404.6,0],["AEROKAST 10MG TAB",408.01,0],["AEROKAST 4MG TAB",255.0,0],["AIRTAL 100MG TAB.",339.41,0],["ALDACTONE 100MGTAB",321.52,0],["ALFA D 0.5MG",850.0,0],["ALVOSTAN 5/80MG TAB",331.5,0],["AMLOCARD 10MG. TAB.",634.8,0],["AMLOCARD 5 TAB.",324.55,0],["AMOXIL 250MG CAP",914.6,0],["AMOXIL 500MG",1616.28,0],["AMOXIL FORTE SYR 90ML",159.16,0],["AMPER 5/4",382.5,0],["AMPER 5/8",323.0,0],["AMPICLOX 250MG",1083.52,0],["AMPRESS 10MG TAB.",340.01,0],["AMPRESS 5MG",222.7,0],["ANAFORTAN PLUS TAB",892.53,0],["ANSAID 100MG.TAB.",459.0,0],["APIBAN 2.5MG",765.0,0],["APIBAN 5MG TAB",1020.0,0],["APRANAX 550MG",448.93,0],["ARINAC FORTE",1275.0,0],["ARINAC SYP",153.0,0],["ARTEM 80/480",613.7,0],["ARTEM DS PLUS 40/240",486.2,0],["ARTEM DS PLUS SYP 15/90",188.71,0],["ARTIMOV-K 50MG",152.15,0],["ARYNOIN 20 MG LARGE CAP",2545.75,0],["ATCAM 8MG",229.51,0],["ATEM NUBLIZER",1369.35,0],["AUGMENTIN 375MG",679.01,0],["AUGMENTIN 625MG",502.76,0],["AUGMENTIN BD TAB",622.92,0],["AUGMENTIN DS SYP",531.57,0],["AV-SARTAN 10/160",510.0,0],["AV-SARTAN 5/80",323.01,0],["AZITMA 250MG TAB",450.5,0],["AZITMA 500MG TAB",420.75,0],["AZOMAX 250MG CAP.",695.3,0],["AZOMAX 500MG CAP",479.41,0],["AZOMAX SMALL SYP",348.5,0],["BARIZOLD 400MG",1020.0,0],["BARIZOLD 600MG TAB",1445.0,0],["BARIZOLD SYRUP",446.25,0],["BEN-CLIN GEL",468.56,0],["BERICA 120MG TAB",196.35,0],["BERICA 60MG TAB",566.1,0],["BETA F CREAM",250.76,0],["BETADERM N CREAM",102.0,0],["BETADERM NM CREAM",140.89,0],["BETAGENIC OINT",110.5,0],["BETASALIC OINT.",97.75,0],["BETNESOL N DROPS",99.44,0],["BETNESOL N EYE OINT",83.74,0],["BETNOVATE-N CREAM",153.53,0],["BF 3 300GM",1180.0,0],["BFL EYE DROP(FML)",101.15,0],["BIFLOR SCH",705.5,0],["BIFOMYK 15CREAM",318.75,0],["BIFORGE 5/80",510.0,0],["BILFEXIN TAB",193.38,0],["BIOFAD CREAM",1305.0,0],["BONAPAPA L",1250.0,0],["BONAPAPA M",1150.0,0],["BONAPAPA NB",1000.0,0],["BONAPAPA S",1000.0,0],["BONAPAPA XL",1350.0,0],["BONAPAPA XXL",1450.0,0],["BREST PUMP JAF",95.0,0],["BRITANYL",297.5,0],["BRONEX SYP. WOODWORDS",77.94,0],["BRONKAL SYP",64.6,0],["BRUFEN SYP",109.75,0],["BUSCOPAN PLUS",1275.0,0],["BUTTERFLY ULTRA 7s",230.0,0],["BUTTERFLY ULTRA 8s",230.0,0],["BUTTERFLY XXL 16s",450.0,0],["BYNEVOL 2.5",357.0,0],["BYNEVOL 5MG",578.0,0],["CALAMOX 156.25MG SYP",180.12,0],["CALAMOX 375MG",151.96,0],["CALAMOX DS SYP",292.67,0],["CALCEE SACHEE",183.0,0],["CALPOL 6 PLUS SUSP",101.48,0],["CALPOL TAB",617.95,0],["CARDACE 10MG",114.01,0],["CARDACE 5MG.TAB.",61.98,0],["CARDNIT 2.6 MG TAB.",249.15,0],["CARDURA 2MG NEW NEW",676.9,0],["CARDURA 444444444",1333.94,0],["CARICEF 200MG",525.28,0],["CARICEF 400MG CAP.",472.01,0],["CARICEF DS SYP.",327.3,0],["CARVEDA 12.5MG TAB",607.75,0],["CARVEDA 6.25MG TAB.",436.06,0],["CATAFEN 100MG",229.5,0],["CEBAC 1GM INJ.",403.75,0],["CEBAC 2GM ING",531.25,0],["CEBOSH 200MG TAB",471.75,0],["CEBOSH CAP 400MG.",459.01,0],["CEBOSH DS SYP",327.0,0],["CEBOSH SYP",267.6,0],["CECLOR 250MG.CAP.",654.52,0],["CEDROX 125MG SYP.",178.51,0],["CEDROX 500MG CAP",399.5,0],["CEDROX BD 500MG",635.8,0],["CEFIGET 400MG CAP",479.53,0],["CEFIGET DS SYP",317.05,0],["CELBEX 100MG",425.0,0],["CEPOREX SYRUP 250",255.99,0],["CHEWCAL TAB.",236.71,0],["CIPROXIN 500 NEWWW RETAIL",617.19,0],["CITANEW 10MG. TAB. HILTON",417.31,0],["CITRALKA LIQUID",147.9,0],["CITRO SODA SCH (LEMON)",527.0,0],["CLAFORAN 0.25.INJ.",132.13,0],["CLARITEK DROP",177.87,0],["CLARITEK SYP",398.69,0],["CLEXANE 40 INJ",1440.68,0],["CLINICA GEL",215.0,0],["CLOBEDERM CREAM",106.25,0],["CLOBEDERM LOTION",194.65,0],["CLOBEDERM OIN",97.75,0],["CLOBEDERM S LOTION .",220.15,0],["CLOBEDERM-NN OIT",127.5,0],["CLOBEVATE CREAM",185.05,0],["CLOBEVATE OINT",179.71,0],["CLOMID TAB",534.54,0],["CLOTRIM CREAM SMALL",42.54,0],["CLOTRIM LOTION",85.0,0],["CO-DEPRICAP 6/25",361.25,0],["CO-RENITEC TAB.",312.97,0],["COMFORTA 10MG TAB",369.75,0],["CONAZ LOTION ATCO",295.81,0],["CONTRACTUBEX GEL",824.52,0],["CONZYME 15MG",497.25,0],["COOLING GEL SAFTY",200.0,0],["COSOME E SYP.",117.3,0],["COVAM 5/160",552.5,0],["CRAFLIM CHEWABLE TAB",301.58,0],["CRAN MAX SACHEE",515.4,1],["CUREZOLE CREAM",138.21,0],["CURINE DROP",195.5,0],["CUTIS 125 MG",700.4,0],["CUTIS 250 MG",963.08,0],["CUTIS CREAM",215.91,0],["CUTIS LOTION",329.8,0],["CYCLOGEST 200MG TAB.",4755.75,0],["CYTOTERAXTAE 2.5 TBLT",2514.93,0],["D CHECK STRIP",1400.0,0],["D4U INGECTON",892.5,0],["D4U TABLET SINGLE PACK",180.08,1],["DANZEN TAB",255.01,0],["DAPAKAN 250MG TAB.",686.38,0],["DAPAKAN 500MG TAB.",1071.85,0],["DECADRON 1CC INJ",676.33,0],["DEPSIT 10MG TAB",368.9,0],["DEPSIT 5MG TAB",285.6,0],["DERMOSPORIN SOL.",53.48,0],["DERMOVATE CREAM",169.2,0],["DERMOVATE NN OINT",198.99,0],["DERMOVATE OINT",164.5,0],["DEVENDA 250",1147.5,0],["DEVENDA 500MG",1861.5,0],["DEXATOB EAR DROP",204.37,0],["DEXIMOX DROP",356.16,0],["DEXIVA 30MG CAP",729.3,0],["DEXO 30MG",892.53,0],["DEXTOP 30",867.75,0],["DEXTOP 60",1122.0,0],["DIABOLD 2MG",229.5,0],["DIABOLD 3MG",318.76,0],["DIABOLD 4MG",382.51,0],["DIFLODERM CREAM",220.15,0],["DIGAS SYRUP",175.0,0],["DIGITAL THERMAMETOR OMRON",500.0,0],["DIMED LOTION",121.18,0],["DIMED S LOTION",257.5,0],["DOL P 37.5/325",195.5,0],["DOLGINA 30",828.75,0],["DOLGINA 60",1262.25,0],["DOLONAP 250 MG TAB",357.0,0],["DOLONAP 500MG TAB",425.0,0],["DOLONAP EC 500MG TAB",467.5,0],["DOLOR SYP",75.0,0],["DOSIK 10MG TAB.",159.66,0],["DOW D INJ",195.75,0],["DR JOHN PADS",120.0,0],["DR KOFF SYP",876.66,1],["DROMAX 125MG SYP",212.5,0],["DROMAX 250MG SYP",327.25,0],["DROMAX 500MG",382.5,0],["DROMAX DROP",114.75,0],["DULAN 60 MG TAB",1234.2,0],["DURAGESIC FORTE TAB",268.18,0],["DURICEF 250MG SYP.",985.85,0],["DURICEF 500MG CAP.",886.94,0],["DUVEL 50/1000",535.5,0],["DUVEL 50/500MGG",523.62,0],["DYNAQUIN 250MG TAB",238.0,0],["EASY CARE STRIP",1400.0,0],["ECOTEC SCH",684.31,1],["ECZEMUS 0.03% OIT",439.86,0],["EFFIDEX CREAM",128.35,0],["EFFIDEX OIT",128.35,0],["EFFIGENTA CREAM.",124.95,0],["EFFIGENTA OINT",124.95,0],["EMPAA 25MG",1190.0,0],["EMPAGIN M 12.5/500",363.37,0],["ENFLOR SACHEE",804.2,0],["ENTAMIZOLE DS",238.0,0],["ENTAMIZOLE SYP",127.5,0],["ENTAMIZOLE TAB",255.0,0],["ENTOX P TAB",442.0,0],["ERLI 25MG",499.8,0],["ESTAR 10MG TAB",420.75,0],["ESTAR 20MG",607.75,0],["ESTAR 5MG",226.63,0],["EVION 400MG",1201.35,0],["EVOPRIDE 2MG",453.33,0],["EXONEX EYE OIN",124.95,0],["EXVAL A 5/160",428.4,0],["EXVAL A 5/80",357.0,0],["EYEBRADEX EYE DROPS.",255.0,0],["EYEMOX DROP",284.75,0],["EZILAX TAB",1697.1,1],["EZIUM 20MG",331.5,0],["EZIUM 40MG",544.0,0],["FAMILA 28 TAB",136.37,0],["FAMOPSIN 20MG",210.8,0],["FAMOT 20MG TAB",248.2,0],["FASTAID PLUS",255.43,0],["FEFOLVIT CAP",529.37,0],["FEMICON EYE DROP",167.45,0],["FEXET 120MG TAB.",544.02,0],["FEXET 60 MG TAB.",340.01,0],["FIBO JARR.",828.39,1],["FIBROCOL SACHE ORANGE",468.22,1],["FLEET 75MG TAB",612.02,0],["FLYTRO CREAM",146.2,0],["FOCIN 500MG CAP",317.05,0],["FOCIN SYP",249.9,0],["FOCIN ULTRA SACHET",548.25,0],["FONAZ SYP 50ML",330.25,0],["FORMIGET 400 GETS",453.26,0],["FUSIDERM 250MG TAB.",2793.7,0],["FUSIL CREAM LARGE",258.41,0],["FUSIL CREAM SMALL",123.25,0],["FUSIL HC CREAM LARGE",263.5,0],["FUSIL HC CREAM SMALL",127.5,0],["FUSIMAX H CREAM",362.07,0],["GABLIN 100MG TABLT",562.87,0],["GANATON 50",977.5,0],["GANATON OD TAB",544.0,0],["GAVISCON ADVANCE",340.0,0],["GENURIN FORTE",1129.03,0],["GETRYL 3MG",637.52,0],["GETZID MR 60MG",510.0,0],["GIXER SYP.",51.0,0],["GLINEXT 30MG TAB",331.22,0],["GLINEXT 60MG",561.0,0],["GLUTAMAX CREAM",1445.0,0],["GLUTAMAX SOAP",467.5,0],["GOURIC 40MG",639.28,0],["GRAT--320MG TAB",892.5,0],["GRAVIBINAN-1ML",353.15,0],["GRAVIBINAN-2ML",618.32,0],["GRAVINATE SYRUP SMALL",93.21,0],["GRIPE WATER",119.0,0],["GUM LOCK",178.5,0],["GVIA-M 50/500",952.0,0],["HASHMI SACHEE",900.0,0],["HEALIT CREAM",124.1,0],["HELEZOL 20MG CAP.",238.31,0],["HELEZOL 40MG CAP",387.15,0],["HERBESSAR 60MG.TAB.",540.6,0],["HI-LACTA 500 MG TAB",2014.58,1],["HI-SALZ T/P 75GM",140.25,1],["HIVATE NASAL SPRAY",680.0,0],["HYCORTISONE 100MGINJ",134.14,0],["HYDRELLIN SYRUP",169.58,0],["I-PILL 100MG",170.0,0],["ICON CAP",335.13,0],["INDERAL 10MG TAB",147.73,0],["INDROP D 5000 CAP",647.58,1],["INDROP D CAP",324.15,1],["INDROP D INJ",266.05,0],["INOQUIN 250MG",216.75,0],["INOQUIN 250MG SYP",266.9,0],["INOSITA PLUS 50/500",1173.85,0],["ITNAZ 100MG CAP",297.5,0],["ITRAZOX CAPSULE",340.01,0],["JENTIN MENT 50/500",522.75,0],["JEZETA 10/10MG TAB",332.35,0],["JEZETA 10/20MG TAB",535.5,0],["JEZETA 10/40MG TABBB",668.1,0],["K-KORT INJ",123.25,0],["KENACOMB CREAM",379.99,0],["KLARICID 250 TAB",464.64,0],["KLARICID 500 TAB",841.5,0],["LALAP 100MG",1309.0,0],["LALAP 50MG",833.0,0],["LAMNET 100MG TAB.",849.02,0],["LANCET SMALL",90.0,0],["LAXOBERON SYP.",212.5,0],["LAXOBERON TAB.",680.0,0],["LAZMA CREAM LARGE",412.25,0],["LAZMA CREAM PINK",212.5,0],["LEFLOX 500MG",930.75,0],["LERADIP TAB.",874.65,0],["LEXOTONIL 6 MG TAB",591.6,0],["LEZRA 2.5 (EXEL)",8226.3,0],["LIDOSPORIN DROPS",100.5,0],["LIGNOCAN GELLL",54.38,0],["LINJARDAY 5/25 TAB",775.0,0],["LINJARDY 5/10MG TAB",606.05,0],["LODOPIN 10MG TAB.",205.0,0],["LOPRIN 75MG TAB",69.65,0],["LORIN NSA SYP",62.9,0],["LORIN NSA TAB",441.09,0],["LOSTER 10MG",365.5,0],["LYSOVIT SYP",253.3,0],["M LOW 10MG",271.92,0],["MASACOL 400MG TAB",1190.06,0],["MASACOL 800",2040.0,0],["MAXFLOW-D CAPP",2401.04,0],["MAXIT 50MG",283.9,0],["MAXIT 75MG",359.56,0],["MEDICAM T/P 180GM BRUSH",460.0,1],["MEDICAM T/P 35GM",120.0,1],["MEDICAM T/P 90GM",320.0,1],["MEDICARE PT STRIP",500.0,0],["MEDIGESIC FORT",544.0,0],["MEDISIGN MACHINE",1400.0,0],["MEFNAC DS TAB.",1020.0,0],["MELAS CREAM",305.15,0],["MELAS H CREAM",318.75,0],["MERCIP 500 MG TAB.",343.0,0],["MEROL 25MG TAB.",96.9,0],["MEROL 50MG TAB",170.09,0],["METHACHLOR EYE DROP",86.7,0],["METHACHLOR EYE OINT",73.95,0],["METODINE DF TAB.",238.0,0],["METODINE SYP",170.0,0],["MINE BABY LARGE",1120.0,0],["MINE BABY MEDIUM",1020.0,0],["MINE BABY SMALL",900.0,0],["MINE BABY XXL",1220.0,0],["MISAR 20MG TAB",357.0,0],["MISAR 40MG",544.0,0],["MISAR 80MG TBLT",691.9,0],["MISAR AM 40/5",561.0,0],["MISAR AM 80/5",727.6,0],["MISAR H 80/12.5",767.55,0],["MNTK 10MG TAB.",841.5,0],["MODACT IR 100MG TAB.",124.95,0],["MONTIGET 10MG",471.75,0],["MORCET 10MG TAB",401.2,0],["MOVGEN SACHET",1275.0,1],["MOXIGET 400MG",518.52,0],["MUPIR OINT",295.8,0],["MYCONA-GB CREAM",225.8,0],["MYOFOLIC SACHET",1071.0,1],["MYTEKA SACHE",421.6,0],["NAVIDOXINE TAB SHORT SHORT",425.0,0],["NEBIL 2.5MG SMALL",191.25,0],["NEBIL 5MG",690.22,0],["NEBIX 2.5MG",463.25,0],["NEBRA DROP",238.0,0],["NEBRA EYE OINT",238.0,0],["NEBUILZER MASK INFANT",150.0,0],["NEOGLIP 50/500MG",981.75,0],["NEOGLIP 50/850",981.75,0],["NEOPROX 500MG",425.01,0],["NEUXAM 0.5MG",323.0,0],["NEW DAY 5/80",283.06,0],["NEXUM 20MG",335.76,0],["NEXUM 40MG",547.4,0],["NEZKIL 600MG TAB.",1338.7,0],["NIFLAM M/W",211.31,1],["NIFTY 120 MG",226.1,0],["NIFTY 60MG",170.0,0],["NOGERD 50MG TAB.",254.15,0],["NORDOX CAP. PLATINUM",255.85,0],["NOROXIN TAB",438.04,0],["NORSALINE P DROP",119.0,0],["NORVASC 10MG",859.35,0],["NORVASC-V 5/80",359.52,0],["NOVELINK 500MG CAP.",293.5,0],["NOVIDAT 500MG TAB.",378.25,0],["NOVIPRAZ 10MG TAB",180.64,0],["NOVIPRAZ 20MG",295.69,0],["NUBEROL FORTE",170.0,0],["NUBEROL TAB.",722.34,0],["OCUMOX D DROP.",344.83,0],["OLANZIA 10MG TAB",231.2,0],["OLANZIA 5MG TAB",130.9,0],["OLEPRA 10MG TAB",248.87,0],["OLEPRA 5MG TAB",141.03,0],["OLINC 600 INJ",2992.0,0],["OMATRIL TAB.",331.5,0],["OMC D TAB",510.02,0],["OMEGA 20MG CAP.",331.5,0],["OMEGA 40 MG CAP",418.2,0],["OMEZOL 40MG CAP",342.98,0],["ON CALL MACHINE",1300.0,0],["ON CALL PLUS 200",3850.0,0],["ONSERON SYP",221.01,0],["ONSET 8MG INJ",206.5,0],["ONSET SYRUP",194.65,0],["OPT-D 200000",302.54,1],["ORSLIM 120",2363.0,0],["OSSOBON D SYP.",425.0,0],["OSSOBON D TAB",505.75,0],["OTOSPORIN EAR DROPS",100.38,0],["PANADOL EXTRA",595.0,0],["PANADOL TAB",648.5,0],["PARAXYL 20MG. TAB. CCL",512.45,0],["PARAXYL CR 37.5MG",577.0,0],["PASMOLEX DROP",629.85,1],["PCAM GEL",306.0,0],["PECTUS SYP",102.0,0],["PENRO 1GM INJ",2849.05,0],["PENRO 500GM INJ",1524.05,0],["PHLOGIN-100 SR CAPS",505.73,0],["PINIX 0.5MG TAB",272.85,0],["PIRITON EXP.",100.72,0],["PK-MERZ TAB",782.0,0],["PLANTCAL (SACHET).",335.65,1],["PLANTCAL TAB",1022.13,1],["PLAZO 500MG TAB",386.75,0],["POLYFAX EYE OINT",109.96,0],["POLYFAX PLUS OINT.",217.23,0],["POLYFAX SKIN OINT",190.03,0],["PONSTAN FORT",1241.0,0],["PREVENT 500MG TAB.",538.5,0],["PROSMA TAB.",340.0,0],["PROSOTEC 200MG TBLT",169.15,0],["PROVATE CREAM",90.94,0],["PROVATE G CREAM",112.36,0],["PROVATE G OINT",113.65,0],["PROVATE LOTION",127.5,0],["PROVATE S OIT",127.5,0],["PROXEN 500MG TAB.",612.0,0],["PULMITAC 10MG TAB.",391.0,0],["PULMONOL SYP",170.0,0],["PYODINE MOUTH WASH",297.5,0],["Q BAL INJ.",552.5,0],["QUENCH PLUS CREAM",254.16,0],["QUINOFLOX 500MG. TAB.",391.0,0],["RANOLA 500MG TAB",646.0,0],["RAPICORT 5MG",425.0,0],["RASHNIL CREAM LARGE",238.01,0],["RE PLAT 120 ML SYP",459.0,1],["RELINE 50MG TAB 3X10",1147.5,0],["RELISPA FORTE TAB",255.85,0],["RESPICARE 10MG TAB",454.75,0],["RETREIVE CREAM LARGE",316.2,0],["REVOMET PLUS GEL",327.25,0],["RIFAXA 200MG",391.0,0],["RIFAXA 550MG",391.0,0],["RISEK 20MG CAP",518.5,0],["RISEK 40MG CAP",731.87,0],["RISP 1MG TAB.",346.0,0],["RISP 2MG",427.55,0],["RISP 3MG",289.01,0],["RISP 4MG TAB.",550.8,0],["RISP SYP.",498.1,0],["ROLIP EZE 5/10",544.0,0],["ROSCA 20MG TAB",459.0,0],["ROSCA 5MG",170.0,0],["ROSUBAR 20MG",510.0,0],["ROTEC 75MG TAB",510.0,0],["ROVISTA 5MG",697.02,0],["S-GLIPTIN PLUS 50/500",467.5,0],["SALMICORT 25/250",1271.6,0],["SANCLEAR CREAM",221.0,0],["SANGOBION SYRUP",133.45,0],["SCABION FORT LOTION",271.15,0],["SCABION LOTION",254.15,0],["SEIZUNIL 200MG TAB.",459.0,0],["SEIZUNIL SYP",179.35,0],["SELANZ SR CAP",382.16,0],["SENSE-T 75GM",154.28,1],["SEPTRAN DS SYP",85.77,0],["SEPTRAN DS TAB",823.94,0],["SEPTRAN SYP",61.42,0],["SERADEP 10MG",391.01,0],["SERADEP 5MG TAB",272.0,0],["SEROFT -50 TAB. PHARMATEC",1104.23,0],["SERT 100 MG",556.75,0],["SERT 50MG",382.5,0],["SITA 100MG TAB",875.5,0],["SITAGLU 50MG",884.0,0],["SITAGLUMET 50/500",957.98,0],["SITAMET 50/1000",617.1,0],["SITAMET 50/500",599.25,0],["SITAMET 50/850",554.65,0],["SIVAB 5MG TABBBB",1079.5,0],["SKILAX TAB",340.0,0],["SOFTIN F 60MG",110.5,0],["SOFVASC 10MG",593.29,0],["SOFVASC 5MG",303.31,0],["SOFVASC HCT 5/160/12.5",419.1,0],["SOFVASC V 10/160",638.44,0],["SOFVASC V 5/160",544.09,0],["SOFVASC V 5/80",380.56,0],["SOLIFEN 5MG",697.0,0],["SOLVOCEF 500MG CAP.",558.02,0],["SOMEZOL 20MG",293.26,0],["SOMEZOL 40MG",293.25,0],["SOMOGEL",165.75,0],["SPADIX TAB. TABROS",357.0,0],["SPIROMIDE-40 TAB.",459.0,0],["ST MOM",169.6,0],["STAARS 10MG TAB",892.5,0],["STAARS 20MG TAB",1275.0,0],["STARCOX 120 MG TAB",196.35,0],["STARCOX 60MG",187.01,0],["STARCOX 90 MG TAB",312.38,0],["STUGERON TAB",194.65,0],["SURBEX Z SMALL",433.5,0],["SUSRAL DROP",150.0,0],["SYNALAR LOTION",293.25,0],["SYNALAR N CREAM.",193.8,0],["SYNALAR-N OINT.",193.8,0],["SYNALGO TAB 100MG",322.58,0],["TAGIPMET 50/500",680.02,0],["TAGIPMET XR 50/500",680.0,0],["TAMSOLIN D CAP",2265.25,0],["TELOX 300MG",1385.5,0],["TELOX 600MG",2571.25,0],["TEMPRAMINE SYP",72.25,0],["TENORMIN 100MG TAB.",438.6,0],["TENORMIN 25MG",201.01,0],["TENORMIN 50MG.",389.3,0],["TEPH 40MG CAP",418.23,0],["TERBIDERM 125MG TAB. ATCO",433.5,0],["TERBIDERM CREAM",216.1,0],["TERBIDERM FORTE 250MG TAB",573.75,0],["TERBIMAX CREAM 10GM",231.2,0],["TERBISIL 125MG TAB.",340.01,0],["TERBISIL 250MG TAB",488.76,0],["TERBISIL CREAM",281.21,0],["TERBISIL LOTION",323.01,0],["TERBISIL SPRAY",442.0,0],["TERIL 200MG",459.71,0],["TERLAX 4MG",253.31,0],["TITAN 1GM IV",437.75,0],["TITAN 250 IM",150.56,0],["TITAN 250 IV",150.56,0],["TITAN 2GM",593.67,0],["TITAN 500 IM",255.0,0],["TITAN 500 IV",267.66,0],["TOPAGEN 25MG TAB.",1725.5,0],["TOPAGEN 50MG TAB.",2448.0,0],["TORADOL INJ.",702.1,0],["TORIB 60MG TAB SEARLE",165.87,0],["TOUCH DELAY 5S",1100.0,0],["TRAMAL CAP",233.75,0],["TRAMAL PLUS",213.35,0],["TRAMAL SR",374.0,0],["TRAMAPAR 37.5MG TAB",386.75,0],["TRES ORIX SYRUP",255.0,0],["TRI-MELASIN CREAM",465.96,0],["TRISIL TAB LARGE",1020.0,0],["U CHECK STRIP",1500.0,0],["UNIFYLINE 400MG TAB.",552.5,0],["UNIFYLINE SYP",263.5,0],["UNIX TAB.",286.4,0],["UREX TABLET",714.0,0],["URINE BAG YMS",1400.0,0],["UROCIT-K TAB 1080MG",1275.0,0],["URODONOL SACHET",388.02,0],["VALSAR M 10/160",552.5,0],["VALSAR M 5/160",476.01,0],["VALSAR M 5/80MG",391.0,0],["VAPTOR 10MG TAB.",309.4,0],["VAPTOR 5MG TAB.",195.5,0],["VELON M 50/500",880.6,0],["VELOSEF 250MG CAP",307.07,0],["VELOSEF 500MG CAP",603.19,0],["VENEX SYP",109.14,0],["VENTICORT 400",484.5,0],["VENTOLIN EXPECTORENT",70.18,0],["VENTOLIN SYRUP",134.22,0],["VENU 10MG",351.71,0],["VENU 20MG",629.0,0],["VEPRIDON 3MG TAB",891.29,0],["VEPRIDON 4MG TAB",1039.8,0],["VEPRIDONE 1MG",353.6,0],["VERMOX SUSP",143.65,0],["VITA-6",75.38,0],["VOCINTI 20MG TAB",666.4,0],["VOLTAFLAM 100MG.TAB.",246.5,0],["VOMILUX SYP",84.15,0],["VONNP 20MG TAB (HORIZON)",1224.0,0],["VORCAZ 200MG",1711.42,0],["VOREN 50MG TAB",1019.14,0],["VOREN SR 100MG TAB.",455.18,0],["VORIF 200MG",1745.67,0],["VPN 20 TAB",538.05,0],["WILGESIC FORTE TAB",782.0,0],["WILGESIC TAB",595.0,0],["WILSOB 30MG CAP",658.88,0],["WILSOB 60MG CAP",1016.81,0],["X-GEN EYE DROPPPPPPPP.",340.0,0],["XEMOX DROP",268.81,0],["XIGA 10MG",547.85,0],["XILICA 100",559.3,0],["XOBIX7.5",337.45,0],["XYLOR SYP",75.28,0],["XYNOSINE NASAL DROPS",61.16,0],["ZAFNOL TAB.",85.0,0],["ZANLAN SYP.",161.5,0],["ZATOFEN SYP NEW PRINT",170.01,0],["ZATOFEN TABLETS",284.71,0],["ZEEGAP 150MG CAP.",1136.88,0],["ZEEGAP 25 MG CAP",653.65,0],["ZEEGAP 50MG CAP.",805.8,0],["ZEEGAP 75MG CAP.",1029.35,0],["ZENTEL SYP.",96.13,0],["ZENTEL TAB.",36.26,0],["ZENTRO 20MG TAB.",225.2,0],["ZENTRO 40MG",382.51,0],["ZESTRIL 10MG TAB.",1011.59,0],["ZESTRIL 20MG TAB.",824.42,0],["ZESTRIL 5MG.TAB.",203.02,0],["ZETRO 250MG CAP",432.5,0],["ZEZOT 250MG",188.71,0],["ZEZOT 500MG",377.4,0],["ZINCAT OD SYP",119.0,0],["ZNBAL D TAB",765.0,1],["ZOLANIX CAP.",701.59,0],["ZOLBI 40 MG TAB",418.22,0],["ZOLOFT 50 TAB.",2737.17,0],["ZOPAN DS TAB.",897.6,0],["ZURIG 40MG TAB",527.0,0],["ZYRTEC SYP",134.89,0],["ZYRTEC TAB",378.35,0],["ZYSPSN 600",1224.0,0]];
+var products=DATA.map(function(r,i){var p=Math.round(r[1]*(r[2]?1.10:1.15)*100)/100;return{id:i,n:r[0],p:p}});
+var cart={},shown=60;
+var $=function(i){return document.getElementById(i)};
+function money(n){return CUR+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function filtered(){var q=$("q").value.trim().toLowerCase();return products.filter(function(p){return !q||p.n.toLowerCase().indexOf(q)>=0})}
+function render(){
+  var list=filtered(),part=list.slice(0,shown);
+  $("grid").innerHTML=part.length?part.map(function(p){return '<div class="item"><div><b>'+p.n+'</b><br><span class="price">'+money(p.p)+'</span></div><button class="btn" data-add="'+p.id+'">Add</button></div>'}).join(""):'<p class="empty">No medicine matches your search. Try a different spelling.</p>';
+  $("more").hidden=list.length<=shown;
+  $("more").textContent="Show more ("+(list.length-shown)+" left)";
+}
+function drawCart(){
+  var ids=Object.keys(cart),total=0,n=0;
+  $("items").innerHTML=ids.length?ids.map(function(id){var p=products[id],q=cart[id];total+=p.p*q;n+=q;return '<div class="line"><div><strong>'+p.n+'</strong><br><span style="color:var(--muted)">'+money(p.p)+'</span></div><div class="qty"><button data-dec="'+id+'" aria-label="Remove one">-</button>'+q+'<button data-add="'+id+'" aria-label="Add one">+</button></div></div>'}).join(""):'<p style="color:var(--muted)">Your cart is empty. Add a medicine from the list.</p>';
+  $("count").textContent=n;$("total").textContent=money(total);links();
+}
+document.addEventListener("click",function(e){
+  var a=e.target.getAttribute("data-add"),d=e.target.getAttribute("data-dec");
+  if(a!==null){cart[a]=(cart[a]||0)+1;drawCart();$("msg").hidden=true}
+  if(d!==null){cart[d]--;if(cart[d]<=0)delete cart[d];drawCart()}
+});
+$("q").addEventListener("input",function(){shown=60;render()});
+$("more").onclick=function(){shown+=60;render()};
+$("cartBtn").onclick=function(){$("drawer").classList.add("open")};
+$("close").onclick=function(){$("drawer").classList.remove("open")};
+var WA="923498005978",MAIL="Asharafzal54@gmail.com";
+function orderText(){var t=0,L=["New order - Madina Medical Store"];
+  Object.keys(cart).forEach(function(id){var p=products[id],q=cart[id];t+=p.p*q;L.push(q+" x "+p.n+" = "+money(p.p*q))});
+  L.push("Total: "+money(t));L.push("Name: "+$("cName").value);L.push("Phone: "+$("cPhone").value);L.push("Address: "+$("cAddr").value);if(locLink)L.push("Location: "+locLink);L.push("Payment: Cash on delivery");return L.join("\n")}
+function links(){var t=encodeURIComponent(orderText());$("wa").href="https://wa.me/"+WA+"?text="+t;$("em").href="mailto:"+MAIL+"?subject="+encodeURIComponent("New order")+"&body="+t}
+function guard(e){var m=$("msg");m.hidden=false;
+  if(!Object.keys(cart).length){e.preventDefault();m.textContent="Add at least one item before sending your order.";return}
+  if(!$("cName").value.trim()||!$("cPhone").value.trim()||!$("cAddr").value.trim()){e.preventDefault();m.textContent="Enter your name, phone number and address first.";return}
+  m.textContent="Your order message is ready. Press Send in WhatsApp or your email app to finish."}
+$("wa").addEventListener("click",guard);$("em").addEventListener("click",guard);
+var locLink="";
+["cName","cPhone","cAddr"].forEach(function(i){$(i).addEventListener("input",links)});
+$("rxForm").addEventListener("submit",function(e){
+  e.preventDefault();var o=$("rxOk");o.hidden=false;
+  o.textContent="Thanks, "+this.name.value+". A pharmacist will call you on "+this.phone.value+" to confirm.";this.reset();
+});
+render();drawCart();
+</script>
+</body>
+</html>
